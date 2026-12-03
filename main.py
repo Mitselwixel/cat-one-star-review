@@ -30,7 +30,13 @@ def self_check(text):
     return len(words)
 
 
-def main():
+def main(argv=None):
+    """Entry point. Takes no command-line arguments; the entry is fixed."""
+    if argv is None:
+        argv = sys.argv[1:]
+    if argv:
+        print(f"usage: {sys.argv[0]} (takes no arguments)", file=sys.stderr)
+        return 2
     word_count = self_check(ENTRY)
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
